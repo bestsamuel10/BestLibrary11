@@ -1,0 +1,30 @@
+﻿@page
+@model WebApplication4.Pages.Books.IndexModel
+@{
+    ViewData["Title"] = "Books";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Books</h2>
+    <a class="btn btn-primary" href="/Books/Create">Add Book</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Id</th><th>Title</th><th>Author</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach(var b in Model.Books)
+    {
+        <tr>
+            <td>@b.Id</td>
+            <td>@b.Title</td>
+            <td>@b.Author</td>
+            <td>@(b.IsBorrowed ? "Borrowed" : "Available")</td>
+            <td>
+                <a class="btn btn-sm btn-secondary" href="/Books/Edit?id=@b.Id">Edit</a>
+                <a class="btn btn-sm btn-danger" href="/Books/Delete?id=@b.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

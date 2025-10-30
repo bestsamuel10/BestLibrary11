@@ -1,0 +1,58 @@
+﻿@page
+@model WebApplication4.Pages.Borrow.IndexModel
+@{
+    ViewData["Title"] = "Borrow / Return";
+}
+<h2>Borrow / Return</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Borrow a Book</h4>
+        <form method="post" asp-page-handler="Borrow">
+            <div class="mb-3">
+                <label class="form-label">Member</label>
+                <select class="form-select" asp-for="BorrowMemberId" asp-items="Model.MemberSelect"></select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Book</label>
+                <select class="form-select" asp-for="BorrowBookId" asp-items="Model.BookSelect"></select>
+            </div>
+            <button class="btn btn-primary">Borrow</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <h4>Active Transactions</h4>
+        <table class="table">
+            <thead><tr><th>Tx</th><th>Book</th><th>Member</th><th>Borrowed</th><th>Action</th></tr></thead>
+            <tbody>
+            @foreach(var t in Model.Transactions)
+            {
+                <tr>
+                    <td>@t.Id</td>
+                    <td>@Model.BookById(t.BookId)?.Title</td>
+                    <td>@Model.MemberById(t.MemberId)?.Name</td>
+                    <td>@t.BorrowedAt.ToLocalTime()</td>
+                    <td>
+                        @if (t.ReturnedAt == null)
+                        {
+                            <form method="post" asp-page-handler="Return" class="d-inline">
+                                <input type="hidden" name="transactionId" value="@t.Id" />
+                                <button class="btn btn-sm btn-success">Return</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Returned</span>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-info">@Model.Message</div>
+}

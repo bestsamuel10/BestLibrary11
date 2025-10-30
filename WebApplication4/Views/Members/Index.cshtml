@@ -1,0 +1,25 @@
+﻿@page
+@model WebApplication4.Pages.Members.IndexModel
+@{
+    ViewData["Title"] = "Members";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Members</h2>
+    <a class="btn btn-primary" href="/Members/Create">Add Member</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Id</th><th>Name</th><th>Email</th></tr>
+    </thead>
+    <tbody>
+    @foreach(var m in Model.Members)
+    {
+        <tr>
+            <td>@m.Id</td>
+            <td>@m.Name</td>
+            <td>@m.Email</td>
+        </tr>
+    }
+    </tbody>
+</table>
